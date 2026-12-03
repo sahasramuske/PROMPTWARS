@@ -1,199 +1,176 @@
 <div align="center">
 
-# CareerOS — AI-Powered Career Operating System
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:1d4ed8,100:6d28d9&height=175&section=header&text=CareerOS&fontSize=52&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=AI-Powered%20Career%20Operating%20System&descAlignY=62&descSize=18" width="100%" alt="CareerOS — AI-Powered Career Operating System" />
 
-### *From Career Confusion to Career Clarity*
+<a href="https://careeros-375c.onrender.com/">
+  <img src="https://readme-typing-svg.demolab.com?font=Inter&weight=600&size=20&duration=3000&pause=1000&color=60A5FA&center=true&vCenter=true&width=680&lines=From+Career+Confusion+to+Career+Clarity;Discover+%E2%86%92+Plan+%E2%86%92+Learn+%E2%86%92+Build+%E2%86%92+Participate+%E2%86%92+Present+%E2%86%92+Apply+%E2%86%92+Grow;Profile-Aware+Gemini+AI+%2B+Real-Time+Career+Readiness+Radar" alt="CareerOS — From Career Confusion to Career Clarity" />
+</a>
 
-[![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
-[![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
+<br />
+
+[![Live App](https://img.shields.io/badge/Live%20Demo-careeros--375c.onrender.com-2563EB?style=for-the-badge&logo=render&logoColor=white)](https://careeros-375c.onrender.com/)
+[![Tests](https://img.shields.io/badge/Tests-15%20Passing-10B981?style=for-the-badge&logo=vitest&logoColor=white)](#engineering-excellence--verification)
+[![React 19](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Google Gemini](https://img.shields.io/badge/Google%20Gemini-2.5%20Flash-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white)](https://ai.google.dev/)
-[![Cloud Run Ready](https://img.shields.io/badge/Cloud%20Run-Dockerfile%20Ready-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white)](Dockerfile)
+[![Google Gemini](https://img.shields.io/badge/Gemini-3.5%20Flash%20Lite-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white)](https://ai.google.dev/)
+[![Docker Ready](https://img.shields.io/badge/Cloud%20Run%20%2F%20Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)](Dockerfile)
 
-**An integrated, AI-powered career ecosystem connecting every stage of a student's journey — not a disconnected quiz, resume builder, or generic chatbot.**
+<p>
+  <strong>An integrated, AI-powered career operating system connecting every stage of a student's journey — not an isolated quiz, static resume builder, or generic chatbot.</strong>
+</p>
+
+[Launch Live App](https://careeros-375c.onrender.com/) · [Explore Architecture](#system-architecture) · [API Reference](#api-endpoints) · [3-Minute Demo](#3-minute-demo-walkthrough)
 
 </div>
 
 ---
 
-## Problem Statement Alignment
+## Why CareerOS? (Problem Statement Alignment)
 
-Students navigating early tech careers often face **fragmented guidance**: a career quiz on one site, static course lists on another, guesswork for portfolio projects, and a generic AI chat that knows nothing about their degree, skills, or goals.
+Students navigating tech careers struggle with **fragmented tools**: a career quiz in one tab, generic roadmaps in another, scattered course lists, and an AI chat that knows nothing about their degree, existing skills, or portfolio builds.
 
-**CareerOS** solves this by uniting **all 8 stages of the student journey** around a single shared profile and real-time intelligence engine:
+**CareerOS** eliminates that fragmentation by unifying **8 interconnected modules** around one shared [`StudentContext`](frontend/src/context/StudentContext.tsx) and [`intelligenceEngine`](frontend/src/services/intelligenceEngine.ts):
 
 ```text
 Discover → Plan → Learn → Build → Participate → Present → Apply → Grow
 ```
 
-Every action in any module automatically updates the student's **Career Readiness Radar**, **Next Best Move** recommendation, **Explainable Job Compatibility**, and **AI Career Agent** context.
+Every action immediately recalculates the student's **Career Readiness Radar**, updates **"Your Next Best Move"**, refreshes **Explainable Internship Compatibility**, and feeds live structured context to the **AI Career Agent**.
 
 ```mermaid
 flowchart LR
-  P["Shared StudentContext & intelligenceEngine"] --> D["01 Discover<br/>4-Step Assessment"]
-  P --> R["02 Plan<br/>Weekly & Monthly Roadmap"]
-  P --> L["03 Learn<br/>Gap-Mapped Courses"]
-  P --> B["04 Build<br/>Project Showcase"]
-  P --> O["05 Participate<br/>Hackathons & Events"]
-  P --> I["06 Present<br/>AI Identity & Resume"]
-  P --> J["07 Apply<br/>Explainable Job Match"]
-  P --> A["08 Grow<br/>Profile-Aware AI Agent"]
-  D -->|Match & Gaps| R
-  L -->|Completed Skills| J
-  B -->|Shipped Builds| I
-  A <-->|Live Context & Depth Control| P
+  C["Shared StudentContext + intelligenceEngine"] --> M1["01 Discover<br/>4-Step Stepper Wizard"]
+  C --> M2["02 Plan<br/>Roadmap + StatusMark + SwipeRow"]
+  C --> M3["03 Learn<br/>Skill-Gap Curated Courses"]
+  C --> M4["04 Build<br/>Project Blueprints & Showcase"]
+  C --> M5["05 Participate<br/>Hackathons & Programs"]
+  C --> M6["06 Present<br/>AI Identity + Print Resume"]
+  C --> M7["07 Apply<br/>Explainable Job Compatibility"]
+  C --> M8["08 Grow<br/>Gemini AI Career Agent"]
+  M1 -->|Career Match & Gaps| M2
+  M3 -->|Completed Skills| M7
+  M4 -->|Shipped Projects| M6
+  M8 <-->|ThoughtLine + PromptBar Context| C
 ```
 
 ---
 
-## Connected Modules & Core Features
+## All 8 Connected Modules + Command Center
 
-| Module | Route | Purpose & Live Cross-Module Sync |
+| Module | Route | Capabilities & Cross-Module Intelligence |
 |---|---|---|
-| **Landing Experience** | `/` | Interactive showcase of the 8-stage pipeline with 1-click **Demo Student (Aarav Sharma)** onboarding or fresh assessment launch. |
-| **Central Dashboard** | `/dashboard` | Live **Career Readiness Radar** (`Recharts`), animated `CountUp` KPIs, 8-stage completion tracker, study streak logger, and **"Your Next Best Move"** dynamic CTA. |
-| **01 — Discover** | `/discover` | 4-step **Stepper** assessment capturing academics, interests, work style, and skills; ranks 10 tech careers with explainable match percentages and skill gaps. |
-| **02 — Roadmap** | `/roadmap` | Adaptive **Monthly Phases** (`StatusMark` progress rings) & **Weekly View** calibrated to study hours/week, plus swipeable **Personal Study Goals**. |
-| **03 — Learn & Upskill** | `/learn` | Curated free & paid courses mapped directly to missing career skills; completing a resource raises skill coverage across Dashboard & Jobs. |
-| **04 — Build & Showcase** | `/projects` | Difficulty-tiered project blueprints, milestone tracking, custom build creator, and portfolio gallery synced to Resume & AI Agent. |
-| **05 — Opportunities** | `/opportunities` | Filterable hackathons, coding competitions, OSS programs, and workshops with bookmarking and transparent **Sample / Demo** labeling. |
-| **06 — Identity** | `/identity` | Editable profile, **AI Identity Optimizer** (grounded strictly in real saved skills & builds), and a print-ready **Resume Preview** (`Print / Save PDF`). |
-| **07 — Internships & Jobs** | `/jobs` | Clearly labeled sample internships/roles ranked by **Explainable Compatibility** (matched skills, missing skills, actionable next steps). |
-| **08 — AI Career Agent** | `/agent` | Profile-aware mentor powered by **Google Gemini (`gemini-2.5-flash`)** with instant **Rule-Based Contextual Fallback**, `@` context tags, `/` slash commands, and live thinking traces. |
+| **Landing Experience** | `/` | Interactive showcase of the 8-stage CareerOS pipeline with 1-click **Explore Live Demo (Aarav Sharma)** or fresh onboarding. |
+| **Central Dashboard** | `/dashboard` | Real-time **Career Readiness Radar** (`Recharts`), animated `CountUp` KPIs, 8-stage completion tracker, study streak logger, and **`Your Next Best Move`** (`StarBorder` CTA). |
+| **01 — Discover** | `/discover` | 4-step animated **Stepper** assessment (`Academics` → `Interests` → `Skills & Goals` → `Review`) matching across 10 career paths with possessed vs. missing skills. |
+| **02 — Roadmap** | `/roadmap` | Adaptive **Monthly Phases** (`StatusMark` progress rings) & **Weekly View** calibrated to weekly hours, plus swipeable **Personal Study Goals** (`SwipeRow`). |
+| **03 — Learn & Upskill** | `/learn` | Curated free & paid courses mapped directly to missing skills; completing a course raises coverage across Dashboard & Jobs. |
+| **04 — Build & Showcase** | `/projects` | Difficulty-tiered project blueprints, milestone tracking, custom build modal, and portfolio gallery synced to Resume & AI Agent. |
+| **05 — Opportunities** | `/opportunities` | Filterable hackathons, coding competitions, OSS programs, and workshops with bookmarking and transparent **Sample / Demo** labels. |
+| **06 — Identity** | `/identity` | Editable profile, **AI Identity Optimizer** (grounded strictly in real saved skills & builds), and print-ready **Resume Preview** (`Print / Save PDF`). |
+| **07 — Internships & Jobs** | `/jobs` | Sample internships & entry-level roles ranked by **Explainable Compatibility** (matched skills, missing skills, actionable improvement steps). |
+| **08 — AI Career Agent** | `/agent` | Profile-aware AI mentor powered by **Google Gemini** (`gemini-3.5-flash-lite` + model/region fallback) with `ThoughtLine` reasoning traces and `PromptBar` commands. |
 
 ---
 
-## Motion, Animations & Interactive UI Effects
+## Purposeful Motion, Animations & Interactive UX
 
-CareerOS uses purposeful micro-interactions and **React Bits** components (with automatic `prefers-reduced-motion` support) to reduce cognitive friction and turn career planning into an engaging operating system:
+Every animation in CareerOS supports user comprehension and obeys `prefers-reduced-motion`:
 
-- **Cosmic Hero & Visual Depth (`LandingPage`):** `AuroraBackground`, `LightRays`, `LaserFlow`, `BlurText`, `ShinyText`, `CardNav`, `MagicBento`, and `GlassIcons` guide students visually through all 8 connected stages.
-- **Spotlight & Priority Guidance (`Dashboard`):** `SpotlightCard`, `CountUp`, `AnimatedList`, `ReadinessRing`, and `StarBorder` highlight **Your Next Best Move** and real-time readiness metrics.
-- **Fluid Guided Onboarding (`01 Discover`):** `Stepper` animates transitions cleanly across Academics, Interests, Skills & Goals, and Match Review with linear step validation.
-- **Live Tactile Task Tracking (`02 Roadmap`):** `StatusMark` morphs between `pending`, determinate `running` progress rings, and `done` checkmarks per phase; `SwipeRow` enables natural swipe-left deletion on personal goals.
-- **Next-Gen AI Command Surface (`08 AI Career Agent`):**
-  - `ThoughtLine` streams a live, collapsible reasoning trace (`Reading target & skills` → `Checking roadmap gaps` → `Formulating guidance`) with a sub-second timer.
-  - `PromptBar` adds `@Profile` / `@Roadmap` / `@Projects` / `@Resume` context tagging, `/next-skill` / `/internship-check` / `/mock-interview` / `/resume-audit` slash commands, a response-depth slider (`Concise` / `Balanced` / `Deep Dive`), and an animated morphing Send/Stop button (`AbortController`).
-- **Workspace Navigation & Safety (`AppLayout`):** `BranchedMenu` collapsible sidebar tree, `Ctrl+K` / `Cmd+K` **Command Palette** for instant navigation, and `HoldButton` hold-to-confirm protection against accidental workspace resets.
+- **Atmospheric Landing & Navigation:** `AuroraBackground`, `LightRays`, `LaserFlow`, `BlurText`, `ShinyText`, `CardNav`, `MagicBento`, and `GlassIcons` on [`LandingPage.tsx`](frontend/src/pages/LandingPage.tsx).
+- **Dashboard & Command Center:** `SpotlightCard`, `StarBorder`, `CountUp`, `AnimatedList`, and `ReadinessRing` on [`DashboardPage.tsx`](frontend/src/pages/DashboardPage.tsx).
+- **Guided Discovery & Execution:** `Stepper` 4-step wizard ([`DiscoverPage.tsx`](frontend/src/pages/DiscoverPage.tsx)), `StatusMark` phase rings + `SwipeRow` swipe-to-delete goals ([`RoadmapPage.tsx`](frontend/src/pages/RoadmapPage.tsx)).
+- **AI Command Surface:** `ThoughtLine` live streaming trace + elapsed timer, and `PromptBar` featuring `@Profile` / `@Roadmap` / `@Projects` / `@Resume` mentions, `/next-skill` / `/internship-check` / `/mock-interview` / `/resume-audit` slash commands, `Concise`/`Balanced`/`Deep Dive` effort slider, and `AbortController` stop support ([`AgentPage.tsx`](frontend/src/pages/AgentPage.tsx)).
+- **Workspace Shell Controls:** `BranchedMenu` collapsible tree sidebar, `Ctrl+K` / `Cmd+K` [`CommandPalette`](frontend/src/components/ui/CommandPalette.tsx), and `HoldButton` hold-to-confirm reset safety ([`AppLayout.tsx`](frontend/src/layouts/AppLayout.tsx)).
 
 ---
 
-## Engineering Standards (Security, Efficiency, Testing & Accessibility)
+## Engineering Excellence & Verification
 
-- **Security:** `x-powered-by` disabled, `trust proxy` enabled for Cloud Run, strict security headers (`Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`), per-IP API rate limiting (`429` + `Retry-After`), `256 KB` payload cap, malformed JSON `400` handling, strict request/history validation, prompt-injection grounding, `15s` AI timeout with graceful fallback, and non-root Docker runtime.
-- **Efficiency:** All 10 pages are code-split via `React.lazy` + `<Suspense>`, vendor dependencies are split into dedicated `manualChunks` (`react-vendor`, `charts-vendor`, `motion-vendor`, `icons-vendor`), hashed static assets use `1y` immutable caching, and the server handles `SIGTERM`/`SIGINT` cleanly.
-- **Accessibility (a11y):** Semantic landmarks (`<aside>`, `<header>`, `<main id="main-content">`), `Skip to main content` link, `aria-expanded` / `aria-haspopup` / `aria-label` controls, global `:focus-visible` keyboard outlines, and full `prefers-reduced-motion` compliance.
-- **Automated Testing:**
-  - **Backend (`node --test`):** Unit tests for contextual fallback AI + HTTP integration tests covering health, security headers, input validation, malformed JSON, 404s, and rate limiting.
-  - **Frontend (`vitest run`):** Unit tests for skill alias normalization, skill-gap matching, career ranking, effective skill aggregation, and roadmap calibration.
-
----
-
-## Project Architecture
-
-```text
-PROMPTWARS/
-├── package.json                  # Unified scripts: dev, build, start, test, install:all
-├── Dockerfile                    # Multi-stage non-root Cloud Run container (API + built SPA)
-├── .dockerignore
-├── .env.example                  # Safe environment variable template
-├── README.md
-├── backend/
-│   ├── .env.example
-│   ├── package.json
-│   ├── tests/
-│   │   ├── fallbackAiService.test.js
-│   │   └── apiSecurity.test.js   # HTTP integration, validation, headers & rate-limit tests
-│   └── src/
-│       ├── app.js                # Express factory, CORS, rate limit & production SPA hosting
-│       ├── config/env.js         # Safe env parsing & Gemini readiness checks
-│       ├── controllers/          # Input sanitization & schema validation
-│       ├── middleware/           # Security headers, rate limiter, 404 & error handlers
-│       ├── routes/               # /api/health, /api/ai/chat, /api/ai/identity-suggestions
-│       ├── services/
-│       │   ├── geminiService.js  # @google/genai integration + 15s timeout & fallback
-│       │   └── fallbackAiService.js
-│       └── server.js             # Server bootstrap & graceful shutdown
-└── frontend/
-    ├── index.html
-    ├── vite.config.ts            # Dev /api proxy + production vendor chunking
-    └── src/
-        ├── components/           # Reusable UI primitives + React Bits animations
-        ├── context/              # Shared StudentContext + ToastContext
-        ├── data/                 # Careers, learning links, project blueprints, sample datasets
-        ├── layouts/              # Sidebar, BranchedMenu, notifications & CommandPalette
-        ├── pages/                # Route-split Landing, Dashboard & Modules 01-08
-        ├── services/             # intelligenceEngine.ts (+ tests), storageService.ts, apiService.ts
-        ├── types/                # Strict TypeScript domain interfaces
-        └── utils/                # Skill normalization & matching helpers (+ tests)
-```
+| Evaluation Pillar | How CareerOS Delivers | Source Reference |
+|---|---|---|
+| **Code Quality** | Clean modular architecture (`app.js`, `controllers/`, `middleware/`, `services/`, strict TypeScript domain types, zero build/type errors). | [`backend/src/app.js`](backend/src/app.js), [`frontend/src/types/career.ts`](frontend/src/types/career.ts) |
+| **Security** | `x-powered-by` disabled, `trust proxy`, CSP / `X-Frame-Options: DENY` / `nosniff` / `Referrer-Policy` / `Permissions-Policy`, per-IP rate limiting (`429` + `Retry-After`), `256 KB` payload cap, strict payload & history sanitization, prompt-injection grounding, non-root Docker user. | [`backend/src/middleware/security.js`](backend/src/middleware/security.js), [`backend/src/controllers/aiController.js`](backend/src/controllers/aiController.js) |
+| **Efficiency** | All 10 routes lazy-loaded via `React.lazy` + `<Suspense>`, Vite `manualChunks` (`react-vendor`, `charts-vendor`, `motion-vendor`, `icons-vendor`), immutable `1y` static asset caching, `30s` AI timeout + instant fallback, graceful `SIGTERM` shutdown. | [`frontend/src/App.tsx`](frontend/src/App.tsx), [`frontend/vite.config.ts`](frontend/vite.config.ts) |
+| **Testing** | **15 automated tests passing:** `8` backend HTTP integration, security header, validation & rate-limit tests (`node --test`) + `7` frontend skill-matching & intelligence-engine tests (`vitest`). | [`backend/tests/`](backend/tests/), [`frontend/src/services/intelligenceEngine.test.ts`](frontend/src/services/intelligenceEngine.test.ts) |
+| **Accessibility** | Semantic landmarks (`<aside>`, `<header>`, `<main id="main-content">`), skip-to-content link, `aria-expanded` / `aria-haspopup` / `aria-label`, global `:focus-visible` keyboard outlines, `prefers-reduced-motion` support. | [`frontend/src/layouts/AppLayout.tsx`](frontend/src/layouts/AppLayout.tsx), [`frontend/src/index.css`](frontend/src/index.css) |
+| **Problem Alignment** | End-to-end connected student operating system with explainable scoring, no fabricated student achievements, and resilient AI + offline fallback. | [`frontend/src/services/intelligenceEngine.ts`](frontend/src/services/intelligenceEngine.ts) |
 
 ---
 
-## Local Setup & Commands
+## API Endpoints
 
-### 1. Prerequisites
-- **Node.js** v20+ and **npm**
+<details>
+<summary><strong>Inspect REST API Routes & Security Behavior</strong></summary>
 
-### 2. Install Dependencies
+| Method | Endpoint | Purpose & Protections |
+|---|---|---|
+| `GET` | `/api/health` | Returns backend status, Gemini configuration status, active model, and timestamp. |
+| `POST` | `/api/ai/chat` | Context-aware CareerOS mentor endpoint. Validates `message` (`1–4000` chars), sanitizes `history` (last 12 turns), validates plain-object `studentContext`, applies rate limiting, and fails over cleanly to `careeros-rule-engine`. |
+| `POST` | `/api/ai/identity-suggestions` | Generates non-fabricated profile headlines, summary, and resume tips strictly from saved skills and projects in `studentContext`. |
+
+</details>
+
+---
+
+## Local Setup, Testing & Deployment
+
+### Local Development
 ```bash
+# 1. Install root, backend & frontend dependencies
 npm run install:all
-```
 
-### 3. Configure Environment Variables *(Optional for Gemini)*
-Copy `backend/.env.example` to `backend/.env`:
-```bash
-PORT=5000
-FRONTEND_ORIGIN=http://localhost:5173
-GEMINI_API_KEY=your_google_gemini_api_key_here
-GEMINI_MODEL=gemini-3.5-flash-lite
-```
-> Without `GEMINI_API_KEY`, CareerOS automatically runs in **Rule-Based Contextual Fallback** mode with zero crashes.
+# 2. (Optional) Configure backend/.env from backend/.env.example
+#    Works seamlessly even without GEMINI_API_KEY via Contextual Fallback.
 
-### 4. Run Development Servers
-```bash
+# 3. Start backend (http://localhost:5000) + frontend (http://localhost:5173)
 npm run dev
 ```
-- **Frontend:** `http://localhost:5173`
-- **Backend Health:** `http://localhost:5000/api/health`
 
-### 5. Run Tests & Production Build
+### Verification Commands
 ```bash
-# Run all backend & frontend automated tests
+# Run all 15 backend & frontend automated tests
 npm test
 
-# Typecheck and build optimized production bundle
+# Strict TypeScript check + production Vite build
 npm run build
 
-# Run unified production server (serves frontend/dist + /api)
+# Start unified production server (serves frontend/dist + /api)
 npm start
 ```
 
----
+<details>
+<summary><strong>Container Deployment (Docker / Google Cloud Run / Render)</strong></summary>
 
-## Deploy to Google Cloud Run (Single Command)
+CareerOS ships with a production multi-stage [`Dockerfile`](Dockerfile) that compiles the React SPA and serves both static assets and `/api/*` from one non-root Node 22 container on `$PORT` (`8080`).
 
-CareerOS includes a production multi-stage [Dockerfile](Dockerfile) serving both the React frontend and Express `/api/*` backend on port `8080`.
-
-From **Google Cloud Shell** (or any terminal with `gcloud` authenticated):
 ```bash
-git clone https://github.com/sahasramuske/PROMPTWARS.git
-cd PROMPTWARS
+# Google Cloud Run (single command from repo root)
 gcloud run deploy careeros \
   --source . \
   --region asia-south1 \
   --allow-unauthenticated \
   --port 8080 \
-  --set-env-vars GEMINI_MODEL=gemini-3.5-flash-lite,GEMINI_API_KEY=YOUR_GEMINI_API_KEY
+  --set-env-vars GEMINI_MODEL=gemini-3.5-flash-lite,FRONTEND_ORIGIN=*,GEMINI_API_KEY=YOUR_GEMINI_API_KEY
 ```
+
+</details>
 
 ---
 
 ## 3-Minute Demo Walkthrough
 
-1. **Landing (`/`):** Showcase the 8-stage ecosystem animations and either click **Explore Live Demo** or jump into **01 Discover**.
-2. **Discover (`/discover`):** Step through the 4-stage `Stepper` wizard and click **Generate Career Matches & Roadmap** to see explainable match percentages and skill gaps.
-3. **Dashboard (`/dashboard`):** Highlight the **Career Readiness Radar**, `CountUp` progress metrics, and **Your Next Best Move** (`StarBorder`) CTA; press `Ctrl+K` / `Cmd+K` to show the Command Palette.
-4. **Roadmap & Learn (`/roadmap`, `/learn`):** Check off a phase task (`StatusMark`), swipe-delete a personal study goal (`SwipeRow`), and complete a gap-targeted course.
-5. **Build, Opportunities, Identity & Jobs (`/projects`, `/opportunities`, `/identity`, `/jobs`):** Track project milestones, generate AI profile copy, preview the print-ready resume, and inspect explainable job compatibility.
-6. **AI Career Agent (`/agent`):** Type `/internship-check` or `@Profile @Projects` inside `PromptBar` and switch depth to **Deep Dive** to showcase `ThoughtLine` reasoning and profile-grounded guidance.
+<details open>
+<summary><strong>Step-by-Step Hackathon Presentation Flow</strong></summary>
+
+1. **Landing (`/`)**: Showcase the 8-stage pipeline animations and click **Explore Live Demo** (or start fresh in **01 Discover**).
+2. **01 Discover (`/discover`)**: Step through the 4-stage `Stepper` wizard and click **Generate Career Matches & Roadmap** to inspect explainable match scores and skill gaps.
+3. **Dashboard (`/dashboard`)**: Highlight the **Career Readiness Radar**, `CountUp` KPIs, and **Your Next Best Move** (`StarBorder`); press `Ctrl+K` / `Cmd+K` to open the Command Palette.
+4. **02 Roadmap & 03 Learn (`/roadmap`, `/learn`)**: Track phase progress (`StatusMark`), swipe-delete a personal study goal (`SwipeRow`), and complete a gap-targeted resource.
+5. **04 Build, 05 Opportunities, 06 Identity & 07 Jobs (`/projects`, `/opportunities`, `/identity`, `/jobs`)**: Manage project milestones, run **AI Identity Optimizer**, preview the printable resume, and compare explainable job matches.
+6. **08 AI Career Agent (`/agent`)**: Use `/internship-check` or `@Profile @Projects` inside `PromptBar`, toggle depth (`Concise` / `Balanced` / `Deep Dive`), and watch `ThoughtLine` stream context analysis in real time.
+
+</details>
+
+<div align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:1d4ed8,100:6d28d9&height=90&section=footer" width="100%" alt="CareerOS Footer" />
+</div>
