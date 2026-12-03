@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { ErrorBoundary } from './components/ui/ErrorBoundary';
 import { StudentProvider } from './context/StudentContext';
 import { ToastProvider } from './context/ToastContext';
 import { AppLayout } from './layouts/AppLayout';
@@ -36,25 +37,27 @@ export function App() {
   return (
     <ToastProvider>
       <StudentProvider>
-        <BrowserRouter>
-          <Suspense fallback={<RouteFallback />}>
-            <Routes>
-              <Route path="/" element={<LandingPage />} />
-              <Route element={<AppLayout />}>
-                <Route path="/dashboard" element={<DashboardPage />} />
-                <Route path="/discover" element={<DiscoverPage />} />
-                <Route path="/roadmap" element={<RoadmapPage />} />
-                <Route path="/learn" element={<LearnPage />} />
-                <Route path="/projects" element={<ProjectsPage />} />
-                <Route path="/opportunities" element={<OpportunitiesPage />} />
-                <Route path="/identity" element={<IdentityPage />} />
-                <Route path="/jobs" element={<JobsPage />} />
-                <Route path="/agent" element={<AgentPage />} />
-              </Route>
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-          </Suspense>
-        </BrowserRouter>
+        <ErrorBoundary>
+          <BrowserRouter>
+            <Suspense fallback={<RouteFallback />}>
+              <Routes>
+                <Route path="/" element={<LandingPage />} />
+                <Route element={<AppLayout />}>
+                  <Route path="/dashboard" element={<DashboardPage />} />
+                  <Route path="/discover" element={<DiscoverPage />} />
+                  <Route path="/roadmap" element={<RoadmapPage />} />
+                  <Route path="/learn" element={<LearnPage />} />
+                  <Route path="/projects" element={<ProjectsPage />} />
+                  <Route path="/opportunities" element={<OpportunitiesPage />} />
+                  <Route path="/identity" element={<IdentityPage />} />
+                  <Route path="/jobs" element={<JobsPage />} />
+                  <Route path="/agent" element={<AgentPage />} />
+                </Route>
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Routes>
+            </Suspense>
+          </BrowserRouter>
+        </ErrorBoundary>
       </StudentProvider>
     </ToastProvider>
   );

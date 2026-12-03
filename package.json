@@ -10,6 +10,7 @@
     "build": "npm run build --prefix frontend",
     "start": "node backend/src/server.js",
     "test": "node --test backend/tests/*.test.js && npm test --prefix frontend",
+    "lint": "npm run lint --prefix frontend",
     "install:all": "npm install && npm install --prefix backend && npm install --prefix frontend"
   },
   "devDependencies": {

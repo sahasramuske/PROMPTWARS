@@ -121,3 +121,15 @@ test('API rate limiter enforces 429 with Retry-After header when exceeded', asyn
   assert.equal(got429, true);
   assert.ok(Number(retryAfter) >= 1);
 });
+
+test('CORS allows configured origin and blocks disallowed cross-origin headers', async () => {
+  const allowed = await fetch(`${baseUrl}/api/health`, {
+    headers: { Origin: 'http://localhost:5173' },
+  });
+  assert.equal(allowed.headers.get('access-control-allow-origin'), 'http://localhost:5173');
+
+  const blocked = await fetch(`${baseUrl}/api/health`, {
+    headers: { Origin: 'https://malicious.example.com' },
+  });
+  assert.equal(blocked.headers.get('access-control-allow-origin'), null);
+});

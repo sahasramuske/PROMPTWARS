@@ -57,6 +57,9 @@ interface StudentContextValue {
 
 const StudentContext = createContext<StudentContextValue | null>(null);
 
+const toggleIdInList = (list: string[], id: string): string[] =>
+  list.includes(id) ? list.filter((item) => item !== id) : [...list, id];
+
 export const StudentProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [state, setState] = useState<CareerOSState>(() => storageService.loadState());
 
@@ -64,7 +67,8 @@ export const StudentProvider: React.FC<{ children: React.ReactNode }> = ({ child
     storageService.saveState(state);
   }, [state]);
 
-  const updateProfile = (patch: Partial<StudentProfile>) => {
+  const actions = useMemo(() => {
+    const updateProfile = (patch: Partial<StudentProfile>) => {
     setState((prev) => ({
       ...prev,
       profile: { ...prev.profile, ...patch },
@@ -215,15 +219,10 @@ export const StudentProvider: React.FC<{ children: React.ReactNode }> = ({ child
   };
 
   const toggleSavedResource = (resourceId: string) => {
-    setState((prev) => {
-      const exists = prev.savedResourceIds.includes(resourceId);
-      return {
-        ...prev,
-        savedResourceIds: exists
-          ? prev.savedResourceIds.filter((id) => id !== resourceId)
-          : [...prev.savedResourceIds, resourceId],
-      };
-    });
+    setState((prev) => ({
+      ...prev,
+      savedResourceIds: toggleIdInList(prev.savedResourceIds, resourceId),
+    }));
   };
 
   const toggleCompletedResource = (resourceId: string) => {
@@ -290,27 +289,17 @@ export const StudentProvider: React.FC<{ children: React.ReactNode }> = ({ child
   };
 
   const toggleBookmarkOpportunity = (opportunityId: string) => {
-    setState((prev) => {
-      const exists = prev.bookmarkedOpportunityIds.includes(opportunityId);
-      return {
-        ...prev,
-        bookmarkedOpportunityIds: exists
-          ? prev.bookmarkedOpportunityIds.filter((id) => id !== opportunityId)
-          : [...prev.bookmarkedOpportunityIds, opportunityId],
-      };
-    });
+    setState((prev) => ({
+      ...prev,
+      bookmarkedOpportunityIds: toggleIdInList(prev.bookmarkedOpportunityIds, opportunityId),
+    }));
   };
 
   const toggleBookmarkJob = (jobId: string) => {
-    setState((prev) => {
-      const exists = prev.bookmarkedJobIds.includes(jobId);
-      return {
-        ...prev,
-        bookmarkedJobIds: exists
-          ? prev.bookmarkedJobIds.filter((id) => id !== jobId)
-          : [...prev.bookmarkedJobIds, jobId],
-      };
-    });
+    setState((prev) => ({
+      ...prev,
+      bookmarkedJobIds: toggleIdInList(prev.bookmarkedJobIds, jobId),
+    }));
   };
 
   const appendChatMessages = (messages: ChatMessage[]) => {
@@ -348,22 +337,7 @@ export const StudentProvider: React.FC<{ children: React.ReactNode }> = ({ child
     setState(createEmptyState());
   };
 
-  const value = useMemo<StudentContextValue>(() => {
-    const selectedCareer = getCareerById(state.profile.selectedCareerId);
-    const careerMatches = evaluateCareerMatches(state.profile);
-    const readiness = calculateCareerReadiness(state);
-    const roadmapProgress = getRoadmapProgress(state.roadmap);
-    const nextBestMove = computeNextBestMove(state);
-    const agentContext = buildAgentStudentContext(state);
-
     return {
-      state,
-      selectedCareer,
-      careerMatches,
-      readiness,
-      roadmapProgress,
-      nextBestMove,
-      agentContext,
       updateProfile,
       completeAssessment,
       selectTargetCareer,
@@ -386,7 +360,27 @@ export const StudentProvider: React.FC<{ children: React.ReactNode }> = ({ child
       loadDemoProfile,
       resetAllData,
     };
-  }, [state]);
+  }, []);
+
+  const value = useMemo<StudentContextValue>(() => {
+    const selectedCareer = getCareerById(state.profile.selectedCareerId);
+    const careerMatches = evaluateCareerMatches(state.profile);
+    const readiness = calculateCareerReadiness(state);
+    const roadmapProgress = getRoadmapProgress(state.roadmap);
+    const nextBestMove = computeNextBestMove(state);
+    const agentContext = buildAgentStudentContext(state);
+
+    return {
+      state,
+      selectedCareer,
+      careerMatches,
+      readiness,
+      roadmapProgress,
+      nextBestMove,
+      agentContext,
+      ...actions,
+    };
+  }, [state, actions]);
 
   return <StudentContext.Provider value={value}>{children}</StudentContext.Provider>;
 };

@@ -13,6 +13,7 @@ import {
   Bot,
   CheckCircle2,
   Compass,
+  Download,
   Flame,
   FolderGit2,
   Map as MapIcon,
@@ -40,6 +41,7 @@ import { ReadinessRing } from '../components/ui/ReadinessRing';
 import { CountUp } from '../components/reactbits/CountUp';
 import { SpotlightCard } from '../components/reactbits/SpotlightCard';
 import StarBorder from '../components/reactbits/StarBorder';
+import { buildCareerClarityMarkdown, downloadTextFile } from '../utils/exportCareerReport';
 import AnimatedList, { AnimatedListItemObject } from '../components/reactbits/AnimatedList';
 
 export const DashboardPage: React.FC = () => {
@@ -201,14 +203,36 @@ export const DashboardPage: React.FC = () => {
                     : 'Select a target career in Discover to align your roadmap, skills, and opportunities.'}
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={handleLogStudy}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-amber-500/35 bg-amber-500/10 px-3.5 py-2 text-xs font-semibold text-amber-200 transition hover:bg-amber-500/20 active:scale-[0.98]"
-              >
-                <Flame className="h-3.5 w-3.5 text-amber-400" />
-                Log Study (+1h) • {state.studyStreakDays}d streak
-              </button>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const md = buildCareerClarityMarkdown({
+                      state,
+                      career: selectedCareer,
+                      readiness,
+                      nextBestMove,
+                    });
+                    const slug = (state.profile.name || 'student')
+                      .toLowerCase()
+                      .replace(/[^a-z0-9]+/g, '-');
+                    downloadTextFile(`careeros-clarity-report-${slug}.md`, md);
+                    showToast('Downloaded Career Clarity Report (.md)!');
+                  }}
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-blue-500/35 bg-blue-500/10 px-3.5 py-2 text-xs font-semibold text-blue-200 transition hover:bg-blue-500/20 active:scale-[0.98]"
+                >
+                  <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                  Export Report
+                </button>
+                <button
+                  type="button"
+                  onClick={handleLogStudy}
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-amber-500/35 bg-amber-500/10 px-3.5 py-2 text-xs font-semibold text-amber-200 transition hover:bg-amber-500/20 active:scale-[0.98]"
+                >
+                  <Flame className="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />
+                  Log Study (+1h) • {state.studyStreakDays}d streak
+                </button>
+              </div>
             </div>
           </div>
 

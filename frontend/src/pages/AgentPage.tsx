@@ -204,15 +204,19 @@ export const AgentPage: React.FC = () => {
     }
   };
 
+  const sendMessageRef = useRef(sendMessage);
+  useEffect(() => {
+    sendMessageRef.current = sendMessage;
+  });
+
   useEffect(() => {
     const promptParam = searchParams.get('prompt');
     if (promptParam && autoSentPromptRef.current !== promptParam) {
       autoSentPromptRef.current = promptParam;
       setSearchParams({}, { replace: true });
-      void sendMessage(promptParam);
+      void sendMessageRef.current(promptParam);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchParams]);
+  }, [searchParams, setSearchParams]);
 
   return (
     <div className="grid gap-6 lg:grid-cols-4">

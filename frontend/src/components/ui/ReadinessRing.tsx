@@ -23,8 +23,13 @@ export const ReadinessRing: React.FC<ReadinessRingProps> = ({
 
   return (
     <div className="flex flex-col items-center">
-      <div className="relative flex items-center justify-center" style={{ width: size, height: size }}>
-        <svg className="-rotate-90" width={size} height={size}>
+      <div
+        role="img"
+        aria-label={`${label}: ${clamped}%, ${tierLabel}`}
+        className="relative flex items-center justify-center"
+        style={{ width: size, height: size }}
+      >
+        <svg aria-hidden="true" className="-rotate-90" width={size} height={size}>
           <defs>
             <linearGradient id="readinessGrad" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="#3b82f6" />

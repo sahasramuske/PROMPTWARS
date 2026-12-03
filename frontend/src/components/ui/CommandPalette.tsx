@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
@@ -34,14 +34,15 @@ interface CommandPaletteProps {
 }
 
 export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose }) => {
+  if (!open) return null;
+  return <CommandPaletteDialog onClose={onClose} />;
+};
+
+const CommandPaletteDialog: React.FC<{ onClose: () => void }> = ({ onClose }) => {
   const navigate = useNavigate();
   const { loadDemoProfile, resetAllData, logStudySession } = useStudent();
   const { showToast } = useToast();
   const [query, setQuery] = useState('');
-
-  useEffect(() => {
-    if (open) setQuery('');
-  }, [open]);
 
   const commands = useMemo<CommandItem[]>(
     () => [
@@ -177,10 +178,11 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
     );
   }, [commands, query]);
 
-  if (!open) return null;
-
   return (
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="CareerOS Command Palette"
       className="no-print fixed inset-0 z-50 flex items-start justify-center bg-black/75 p-4 pt-20 backdrop-blur-sm"
       onClick={onClose}
     >

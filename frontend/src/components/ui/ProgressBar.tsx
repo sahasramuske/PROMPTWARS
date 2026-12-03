@@ -26,7 +26,14 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
           {showPercent && <span className="font-mono text-slate-400">{clamped}%</span>}
         </div>
       )}
-      <div className={`w-full overflow-hidden rounded-full bg-slate-800/90 ${height}`}>
+      <div
+        role="progressbar"
+        aria-valuenow={clamped}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-label={label || 'Progress'}
+        className={`w-full overflow-hidden rounded-full bg-slate-800/90 ${height}`}
+      >
         <div
           className={`${height} rounded-full bg-gradient-to-r ${colorClass} transition-all duration-300`}
           style={{ width: `${clamped}%` }}

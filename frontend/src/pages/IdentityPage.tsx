@@ -1,16 +1,9 @@
 import React, { useMemo, useState } from 'react';
 import {
-  Award,
-  CheckCircle2,
-  FileCheck2,
   FileText,
-  Github,
-  Globe,
-  Linkedin,
   Plus,
   Printer,
   Save,
-  Sparkles,
   Trash2,
   UserCheck,
 } from 'lucide-react';
@@ -19,10 +12,14 @@ import { useToast } from '../context/ToastContext';
 import { requestIdentitySuggestions } from '../services/apiService';
 import { IdentitySuggestions } from '../types/career';
 import { hasMatchingSkill } from '../utils/skillMatching';
+import { AiIdentityPanel } from '../components/identity/AiIdentityPanel';
+import { ResumePreview } from '../components/identity/ResumePreview';
 import { Badge } from '../components/ui/Badge';
 import { Card } from '../components/ui/Card';
-import { ProgressBar } from '../components/ui/ProgressBar';
 
+/**
+ * Module 06: Professional Identity builder, ATS keyword audit, AI optimizer, and printable resume.
+ */
 export const IdentityPage: React.FC = () => {
   const { state, selectedCareer, agentContext, updateProfile } = useStudent();
   const { showToast } = useToast();
@@ -184,7 +181,7 @@ export const IdentityPage: React.FC = () => {
         <div>
           <Badge variant="blue">Module 06 • Professional Identity</Badge>
           <h2 className="mt-2 text-2xl font-bold text-white">
-            Profile Builder, ATS Check & Printable Resume
+            Profile Builder, ATS Check &amp; Printable Resume
           </h2>
           <p className="mt-1 text-sm text-slate-400">
             Strictly grounded in your real skills, projects, and credentials — never fabricated.
@@ -192,25 +189,29 @@ export const IdentityPage: React.FC = () => {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-xl border border-slate-800 bg-slate-900/70 p-1">
+          <div role="tablist" aria-label="Identity workspace mode" className="inline-flex rounded-xl border border-slate-800 bg-slate-900/70 p-1">
             <button
               type="button"
+              role="tab"
+              aria-selected={activeTab === 'editor'}
               onClick={() => setActiveTab('editor')}
               className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
                 activeTab === 'editor' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-white'
               }`}
             >
-              <UserCheck className="h-3.5 w-3.5" />
-              Profile & AI Optimizer
+              <UserCheck className="h-3.5 w-3.5" aria-hidden="true" />
+              Profile &amp; AI Optimizer
             </button>
             <button
               type="button"
+              role="tab"
+              aria-selected={activeTab === 'resume'}
               onClick={() => setActiveTab('resume')}
               className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
                 activeTab === 'resume' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-white'
               }`}
             >
-              <FileText className="h-3.5 w-3.5" />
+              <FileText className="h-3.5 w-3.5" aria-hidden="true" />
               Resume Preview
             </button>
           </div>
@@ -230,7 +231,7 @@ export const IdentityPage: React.FC = () => {
                 onClick={() => window.print()}
                 className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-emerald-500"
               >
-                <Printer className="h-3.5 w-3.5" />
+                <Printer className="h-3.5 w-3.5" aria-hidden="true" />
                 Print / Save PDF
               </button>
             </>
@@ -240,24 +241,26 @@ export const IdentityPage: React.FC = () => {
 
       {activeTab === 'editor' ? (
         <div className="grid gap-6 lg:grid-cols-3">
-          {/* Left 2 Columns: Editable Profile Form */}
           <div className="space-y-6 lg:col-span-2">
             <Card>
               <form onSubmit={handleSaveProfile} className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-base font-bold text-white">Core Identity & Links</h3>
+                  <h3 className="text-base font-bold text-white">Core Identity &amp; Links</h3>
                   <button
                     type="submit"
                     className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-500 active:scale-[0.98]"
                   >
-                    <Save className="h-3.5 w-3.5" /> Save Changes
+                    <Save className="h-3.5 w-3.5" aria-hidden="true" /> Save Changes
                   </button>
                 </div>
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="mb-1 block text-xs font-medium text-slate-300">Full Name</label>
+                    <label htmlFor="id-name" className="mb-1 block text-xs font-medium text-slate-300">
+                      Full Name
+                    </label>
                     <input
+                      id="id-name"
                       type="text"
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
@@ -265,8 +268,11 @@ export const IdentityPage: React.FC = () => {
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-medium text-slate-300">Email</label>
+                    <label htmlFor="id-email" className="mb-1 block text-xs font-medium text-slate-300">
+                      Email
+                    </label>
                     <input
+                      id="id-email"
                       type="email"
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
@@ -275,8 +281,11 @@ export const IdentityPage: React.FC = () => {
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-medium text-slate-300">Degree</label>
+                    <label htmlFor="id-degree" className="mb-1 block text-xs font-medium text-slate-300">
+                      Degree
+                    </label>
                     <input
+                      id="id-degree"
                       type="text"
                       value={form.degree}
                       onChange={(e) => setForm({ ...form, degree: e.target.value })}
@@ -284,8 +293,11 @@ export const IdentityPage: React.FC = () => {
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-medium text-slate-300">Branch / Major</label>
+                    <label htmlFor="id-branch" className="mb-1 block text-xs font-medium text-slate-300">
+                      Branch / Major
+                    </label>
                     <input
+                      id="id-branch"
                       type="text"
                       value={form.branch}
                       onChange={(e) => setForm({ ...form, branch: e.target.value })}
@@ -295,10 +307,11 @@ export const IdentityPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-slate-300">
+                  <label htmlFor="id-headline" className="mb-1 block text-xs font-medium text-slate-300">
                     Professional / LinkedIn Headline
                   </label>
                   <input
+                    id="id-headline"
                     type="text"
                     value={form.customHeadline}
                     onChange={(e) => setForm({ ...form, customHeadline: e.target.value })}
@@ -308,10 +321,11 @@ export const IdentityPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-slate-300">
+                  <label htmlFor="id-about" className="mb-1 block text-xs font-medium text-slate-300">
                     About / Professional Summary
                   </label>
                   <textarea
+                    id="id-about"
                     rows={4}
                     value={form.about}
                     onChange={(e) => setForm({ ...form, about: e.target.value })}
@@ -321,10 +335,11 @@ export const IdentityPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-slate-300">
+                  <label htmlFor="id-skills" className="mb-1 block text-xs font-medium text-slate-300">
                     Skills (comma-separated)
                   </label>
                   <input
+                    id="id-skills"
                     type="text"
                     value={form.skillsText}
                     onChange={(e) => setForm({ ...form, skillsText: e.target.value })}
@@ -334,8 +349,11 @@ export const IdentityPage: React.FC = () => {
 
                 <div className="grid gap-3 sm:grid-cols-3">
                   <div>
-                    <label className="mb-1 block text-xs font-medium text-slate-300">GitHub URL</label>
+                    <label htmlFor="id-github" className="mb-1 block text-xs font-medium text-slate-300">
+                      GitHub URL
+                    </label>
                     <input
+                      id="id-github"
                       type="url"
                       value={form.githubUrl}
                       onChange={(e) => setForm({ ...form, githubUrl: e.target.value })}
@@ -344,8 +362,11 @@ export const IdentityPage: React.FC = () => {
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-medium text-slate-300">LinkedIn URL</label>
+                    <label htmlFor="id-linkedin" className="mb-1 block text-xs font-medium text-slate-300">
+                      LinkedIn URL
+                    </label>
                     <input
+                      id="id-linkedin"
                       type="url"
                       value={form.linkedinUrl}
                       onChange={(e) => setForm({ ...form, linkedinUrl: e.target.value })}
@@ -354,8 +375,11 @@ export const IdentityPage: React.FC = () => {
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-medium text-slate-300">Portfolio URL</label>
+                    <label htmlFor="id-portfolio" className="mb-1 block text-xs font-medium text-slate-300">
+                      Portfolio URL
+                    </label>
                     <input
+                      id="id-portfolio"
                       type="url"
                       value={form.portfolioUrl}
                       onChange={(e) => setForm({ ...form, portfolioUrl: e.target.value })}
@@ -367,12 +391,12 @@ export const IdentityPage: React.FC = () => {
               </form>
             </Card>
 
-            {/* Certifications & Achievements */}
             <div className="grid gap-5 sm:grid-cols-2">
               <Card>
                 <h3 className="text-sm font-bold text-white">Certifications</h3>
                 <div className="mt-3 space-y-2">
                   <input
+                    aria-label="Certification title"
                     type="text"
                     value={certDraft.title}
                     onChange={(e) => setCertDraft({ ...certDraft, title: e.target.value })}
@@ -381,6 +405,7 @@ export const IdentityPage: React.FC = () => {
                   />
                   <div className="flex gap-2">
                     <input
+                      aria-label="Certification issuer"
                       type="text"
                       value={certDraft.issuer}
                       onChange={(e) => setCertDraft({ ...certDraft, issuer: e.target.value })}
@@ -388,6 +413,7 @@ export const IdentityPage: React.FC = () => {
                       className="flex-1 rounded-xl border border-slate-700 bg-slate-900/80 px-3 py-1.5 text-xs text-white focus:border-blue-500 focus:outline-none"
                     />
                     <input
+                      aria-label="Certification year"
                       type="text"
                       value={certDraft.year}
                       onChange={(e) => setCertDraft({ ...certDraft, year: e.target.value })}
@@ -400,7 +426,7 @@ export const IdentityPage: React.FC = () => {
                       aria-label="Add certification"
                       className="rounded-xl bg-blue-600 px-2.5 text-white hover:bg-blue-500"
                     >
-                      <Plus className="h-4 w-4" />
+                      <Plus className="h-4 w-4" aria-hidden="true" />
                     </button>
                   </div>
                 </div>
@@ -423,10 +449,10 @@ export const IdentityPage: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => handleRemoveCert(c.id)}
-                          aria-label="Remove certification"
+                          aria-label={`Remove certification ${c.title}`}
                           className="text-slate-500 hover:text-rose-300"
                         >
-                          <Trash2 className="h-3.5 w-3.5" />
+                          <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                         </button>
                       </div>
                     ))
@@ -438,6 +464,7 @@ export const IdentityPage: React.FC = () => {
                 <h3 className="text-sm font-bold text-white">Achievements</h3>
                 <div className="mt-3 space-y-2">
                   <input
+                    aria-label="Achievement title"
                     type="text"
                     value={achDraft.title}
                     onChange={(e) => setAchDraft({ ...achDraft, title: e.target.value })}
@@ -446,6 +473,7 @@ export const IdentityPage: React.FC = () => {
                   />
                   <div className="flex gap-2">
                     <input
+                      aria-label="Achievement description"
                       type="text"
                       value={achDraft.description}
                       onChange={(e) => setAchDraft({ ...achDraft, description: e.target.value })}
@@ -458,7 +486,7 @@ export const IdentityPage: React.FC = () => {
                       aria-label="Add achievement"
                       className="rounded-xl bg-blue-600 px-2.5 text-white hover:bg-blue-500"
                     >
-                      <Plus className="h-4 w-4" />
+                      <Plus className="h-4 w-4" aria-hidden="true" />
                     </button>
                   </div>
                 </div>
@@ -479,10 +507,10 @@ export const IdentityPage: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => handleRemoveAchievement(a.id)}
-                          aria-label="Remove achievement"
+                          aria-label={`Remove achievement ${a.title}`}
                           className="text-slate-500 hover:text-rose-300"
                         >
-                          <Trash2 className="h-3.5 w-3.5" />
+                          <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                         </button>
                       </div>
                     ))
@@ -492,387 +520,33 @@ export const IdentityPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Column: ATS Keyword Checker + AI Identity Assistant */}
-          <div className="space-y-5">
-            <Card className="border-emerald-500/20">
-              <div className="flex items-center gap-2">
-                <FileCheck2 className="h-5 w-5 text-emerald-400" />
-                <div>
-                  <h3 className="text-sm font-bold text-white">Target-Role ATS Check</h3>
-                  <p className="text-[11px] text-slate-400">
-                    Against {selectedCareer.title} keywords
-                  </p>
-                </div>
-              </div>
-
-              <div className="mt-3">
-                <ProgressBar
-                  value={atsReport.score}
-                  label={`${atsReport.covered.length} of ${selectedCareer.requiredTechnicalSkills.length} keywords present`}
-                  colorClass="from-emerald-500 to-blue-500"
-                />
-              </div>
-
-              <div className="mt-3 flex flex-wrap gap-1">
-                {atsReport.covered.map((k) => (
-                  <Badge key={k} variant="emerald">
-                    <CheckCircle2 className="h-3 w-3" /> {k}
-                  </Badge>
-                ))}
-                {atsReport.missing.slice(0, 4).map((k) => (
-                  <Badge key={k} variant="amber">
-                    Missing: {k}
-                  </Badge>
-                ))}
-              </div>
-            </Card>
-
-            <Card className="h-fit border-violet-500/25">
-              <div className="flex items-center gap-2">
-                <Sparkles className="h-5 w-5 text-violet-400" />
-                <div>
-                  <h3 className="text-base font-bold text-white">AI Identity Optimizer</h3>
-                  <p className="text-xs text-slate-400">
-                    Drafts headlines & summaries from your real CareerOS data
-                  </p>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                disabled={aiLoading}
-                onClick={handleGenerateAISuggestions}
-                className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-4 py-2.5 text-xs font-semibold text-white transition hover:from-blue-500 hover:to-violet-500 disabled:opacity-50"
-              >
-                <Sparkles className="h-4 w-4" />
-                {aiLoading ? 'Generating Suggestions...' : 'Generate AI Suggestions'}
-              </button>
-
-              {aiMode && (
-                <div className="mt-3">
-                  <Badge variant={aiMode === 'gemini' ? 'emerald' : 'violet'}>
-                    {aiMode === 'gemini' ? 'Gemini AI Mode' : 'Rule-Based Fallback Mode'}
-                  </Badge>
-                </div>
-              )}
-
-              {aiError && (
-                <p className="mt-2 rounded-lg border border-amber-500/30 bg-amber-500/10 p-2 text-[11px] text-amber-200">
-                  {aiError}
-                </p>
-              )}
-
-              {suggestions ? (
-                <div className="mt-4 space-y-4 text-xs">
-                  <div>
-                    <div className="font-semibold text-blue-300">LinkedIn Headline Ideas</div>
-                    <div className="mt-1.5 space-y-1.5">
-                      {suggestions.headlines.map((hl) => (
-                        <div
-                          key={hl}
-                          className="rounded-xl border border-slate-800 bg-slate-900/70 p-2.5"
-                        >
-                          <p className="text-slate-200">{hl}</p>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setForm((f) => ({ ...f, customHeadline: hl }));
-                              updateProfile({ customHeadline: hl });
-                              showToast('Headline applied!');
-                            }}
-                            className="mt-1.5 text-[11px] font-semibold text-blue-400 hover:text-blue-300"
-                          >
-                            Apply Headline
-                          </button>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div>
-                    <div className="font-semibold text-blue-300">Professional Summary</div>
-                    <div className="mt-1.5 rounded-xl border border-slate-800 bg-slate-900/70 p-2.5">
-                      <p className="leading-relaxed text-slate-200">
-                        {suggestions.professionalSummary}
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setForm((f) => ({ ...f, about: suggestions.professionalSummary }));
-                          updateProfile({ about: suggestions.professionalSummary });
-                          showToast('Summary applied to About & Resume!');
-                        }}
-                        className="mt-1.5 text-[11px] font-semibold text-blue-400 hover:text-blue-300"
-                      >
-                        Apply to About / Resume
-                      </button>
-                    </div>
-                  </div>
-
-                  <div>
-                    <div className="font-semibold text-blue-300">Skills Presentation</div>
-                    <p className="mt-1 text-slate-300">{suggestions.skillsPresentation}</p>
-                  </div>
-
-                  <div>
-                    <div className="font-semibold text-blue-300">Resume Content Tips</div>
-                    <ul className="mt-1 space-y-1 text-slate-400">
-                      {suggestions.resumeTips.map((tip) => (
-                        <li key={tip} className="flex items-start gap-1.5">
-                          <Award className="mt-0.5 h-3 w-3 shrink-0 text-violet-400" />
-                          <span>{tip}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              ) : (
-                <p className="mt-4 text-xs leading-relaxed text-slate-400">
-                  Click &ldquo;Generate AI Suggestions&rdquo; to craft tailored LinkedIn headlines,
-                  an About summary, and resume tips grounded strictly in your saved skills and
-                  projects.
-                </p>
-              )}
-            </Card>
-          </div>
+          <AiIdentityPanel
+            selectedCareer={selectedCareer}
+            atsReport={atsReport}
+            aiLoading={aiLoading}
+            aiError={aiError}
+            aiMode={aiMode}
+            suggestions={suggestions}
+            onGenerate={handleGenerateAISuggestions}
+            onApplyHeadline={(hl) => {
+              setForm((f) => ({ ...f, customHeadline: hl }));
+              updateProfile({ customHeadline: hl });
+              showToast('Headline applied!');
+            }}
+            onApplySummary={(summary) => {
+              setForm((f) => ({ ...f, about: summary }));
+              updateProfile({ about: summary });
+              showToast('Summary applied to About & Resume!');
+            }}
+          />
         </div>
       ) : (
-        /* Clean Printable Resume Preview with Theme Selector */
-        <div className="print-resume mx-auto max-w-4xl rounded-2xl border border-slate-700/80 bg-white p-8 text-slate-900 shadow-2xl sm:p-10">
-          {resumeTheme === 'classic' ? (
-            <>
-              <div className="border-b border-slate-300 pb-4">
-                <h1 className="text-2xl font-bold text-slate-900">
-                  {state.profile.name || 'Your Name'}
-                </h1>
-                <p className="mt-0.5 text-sm font-medium text-blue-700">
-                  {state.profile.customHeadline ||
-                    `${state.profile.degree} (${state.profile.branch}) • Target: ${selectedCareer.title}`}
-                </p>
-                <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600">
-                  {state.profile.email && <span>{state.profile.email}</span>}
-                  {state.profile.githubUrl && (
-                    <a href={state.profile.githubUrl} className="inline-flex items-center gap-1 underline">
-                      <Github className="h-3 w-3" /> GitHub
-                    </a>
-                  )}
-                  {state.profile.linkedinUrl && (
-                    <a href={state.profile.linkedinUrl} className="inline-flex items-center gap-1 underline">
-                      <Linkedin className="h-3 w-3" /> LinkedIn
-                    </a>
-                  )}
-                  {state.profile.portfolioUrl && (
-                    <a href={state.profile.portfolioUrl} className="inline-flex items-center gap-1 underline">
-                      <Globe className="h-3 w-3" /> Portfolio
-                    </a>
-                  )}
-                </div>
-              </div>
-
-              {state.profile.about && (
-                <section className="mt-5">
-                  <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                    Professional Summary
-                  </h2>
-                  <p className="mt-1.5 text-sm leading-relaxed text-slate-800">
-                    {state.profile.about}
-                  </p>
-                </section>
-              )}
-
-              <section className="mt-5">
-                <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                  Education
-                </h2>
-                <div className="mt-1.5 flex flex-wrap justify-between text-sm">
-                  <div>
-                    <span className="font-semibold text-slate-900">
-                      {state.profile.degree} in {state.profile.branch}
-                    </span>
-                    <div className="text-xs text-slate-600">{state.profile.educationLevel}</div>
-                  </div>
-                  <span className="text-xs font-medium text-slate-600">
-                    {state.profile.semesterYear}
-                  </span>
-                </div>
-              </section>
-
-              <section className="mt-5">
-                <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                  Technical Skills
-                </h2>
-                <p className="mt-1.5 text-sm text-slate-800">
-                  {state.profile.skills.length > 0
-                    ? state.profile.skills.join(' • ')
-                    : 'Add skills in Profile Editor'}
-                </p>
-              </section>
-
-              <section className="mt-5">
-                <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                  Projects
-                </h2>
-                {state.userProjects.length === 0 ? (
-                  <p className="mt-1.5 text-xs text-slate-500">
-                    No portfolio projects added yet (add projects in Build & Showcase).
-                  </p>
-                ) : (
-                  <div className="mt-2 space-y-3">
-                    {state.userProjects.map((p) => (
-                      <div key={p.id}>
-                        <div className="flex flex-wrap items-baseline justify-between gap-2">
-                          <span className="text-sm font-semibold text-slate-900">
-                            {p.title}{' '}
-                            <span className="text-xs font-normal text-slate-500">({p.status})</span>
-                          </span>
-                          <span className="text-xs text-slate-600">
-                            {p.technologies.join(', ')}
-                          </span>
-                        </div>
-                        <p className="mt-0.5 text-xs leading-relaxed text-slate-700">
-                          {p.description}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </section>
-
-              {(state.profile.certifications.length > 0 ||
-                state.profile.achievements.length > 0) && (
-                <section className="mt-5 grid gap-5 sm:grid-cols-2">
-                  {state.profile.certifications.length > 0 && (
-                    <div>
-                      <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                        Certifications
-                      </h2>
-                      <ul className="mt-1.5 space-y-1 text-xs text-slate-800">
-                        {state.profile.certifications.map((c) => (
-                          <li key={c.id}>
-                            <strong>{c.title}</strong> — {c.issuer} ({c.year})
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                  {state.profile.achievements.length > 0 && (
-                    <div>
-                      <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                        Achievements
-                      </h2>
-                      <ul className="mt-1.5 space-y-1 text-xs text-slate-800">
-                        {state.profile.achievements.map((a) => (
-                          <li key={a.id}>
-                            <strong>{a.title}</strong>
-                            {a.description ? `: ${a.description}` : ''}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                </section>
-              )}
-            </>
-          ) : (
-            /* Modern Tech Split Layout */
-            <div className="grid gap-8 md:grid-cols-3">
-              <div className="space-y-5 border-b border-slate-200 pb-5 md:border-b-0 md:border-r md:pr-6 md:pb-0">
-                <div>
-                  <h1 className="text-xl font-extrabold text-slate-900">
-                    {state.profile.name || 'Your Name'}
-                  </h1>
-                  <p className="mt-1 text-xs font-semibold text-blue-700">
-                    {selectedCareer.title}
-                  </p>
-                </div>
-
-                <div className="space-y-1 text-xs text-slate-600">
-                  {state.profile.email && <div>{state.profile.email}</div>}
-                  {state.profile.githubUrl && <div>GitHub: {state.profile.githubUrl}</div>}
-                  {state.profile.linkedinUrl && <div>LinkedIn: {state.profile.linkedinUrl}</div>}
-                </div>
-
-                <div>
-                  <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                    Education
-                  </h2>
-                  <div className="mt-1 text-xs font-semibold text-slate-900">
-                    {state.profile.degree} • {state.profile.branch}
-                  </div>
-                  <div className="text-xs text-slate-600">{state.profile.semesterYear}</div>
-                </div>
-
-                <div>
-                  <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                    Skills
-                  </h2>
-                  <div className="mt-1.5 flex flex-wrap gap-1">
-                    {state.profile.skills.map((s) => (
-                      <span
-                        key={s}
-                        className="rounded border border-slate-300 bg-slate-100 px-2 py-0.5 text-[11px] text-slate-800"
-                      >
-                        {s}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              <div className="space-y-5 md:col-span-2">
-                {state.profile.about && (
-                  <section>
-                    <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                      Summary
-                    </h2>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-800">
-                      {state.profile.about}
-                    </p>
-                  </section>
-                )}
-
-                <section>
-                  <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                    Projects
-                  </h2>
-                  <div className="mt-2 space-y-3">
-                    {state.userProjects.map((p) => (
-                      <div key={p.id} className="border-l-2 border-blue-600 pl-3">
-                        <div className="text-sm font-bold text-slate-900">{p.title}</div>
-                        <div className="text-[11px] font-medium text-slate-500">
-                          {p.technologies.join(' • ')} ({p.status})
-                        </div>
-                        <p className="mt-1 text-xs text-slate-700">{p.description}</p>
-                      </div>
-                    ))}
-                  </div>
-                </section>
-
-                {(state.profile.certifications.length > 0 ||
-                  state.profile.achievements.length > 0) && (
-                  <section>
-                    <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                      Credentials & Achievements
-                    </h2>
-                    <ul className="mt-1.5 space-y-1 text-xs text-slate-800">
-                      {state.profile.certifications.map((c) => (
-                        <li key={c.id}>
-                          • <strong>{c.title}</strong> ({c.issuer}, {c.year})
-                        </li>
-                      ))}
-                      {state.profile.achievements.map((a) => (
-                        <li key={a.id}>
-                          • <strong>{a.title}</strong>
-                          {a.description ? ` — ${a.description}` : ''}
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-                )}
-              </div>
-            </div>
-          )}
-        </div>
+        <ResumePreview
+          profile={state.profile}
+          selectedCareer={selectedCareer}
+          projects={state.userProjects}
+          theme={resumeTheme}
+        />
       )}
     </div>
   );
