@@ -326,7 +326,7 @@ export const AgentPage: React.FC = () => {
         </div>
 
         {statusNotice && (
-          <div className="border-b border-amber-500/25 bg-amber-500/10 px-5 py-2 text-[11px] text-amber-200">
+          <div className="border-b border-blue-500/20 bg-blue-500/10 px-5 py-2 text-[11px] text-blue-200">
             {statusNotice}
           </div>
         )}

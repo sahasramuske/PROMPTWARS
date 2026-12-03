@@ -34,6 +34,20 @@ function isModelNotFoundError(err) {
   );
 }
 
+function formatFallbackReason(err) {
+  const msg = String(err?.message || err || '');
+  if (msg.includes('User location is not supported')) {
+    return 'Live Gemini API is restricted from this server region; using CareerOS Contextual Engine.';
+  }
+  if (msg.includes('API key') || msg.includes('API_KEY') || msg.includes('403') || msg.includes('401')) {
+    return 'Gemini API key unavailable; using CareerOS Contextual Engine.';
+  }
+  if (msg.includes('timed out')) {
+    return 'Gemini API response timed out; using CareerOS Contextual Engine.';
+  }
+  return 'Live Gemini API temporarily unavailable; using CareerOS Contextual Engine.';
+}
+
 async function generateWithModelFallback(client, requestOptions) {
   const candidates = Array.from(
     new Set([env.geminiModel, 'gemini-3.5-flash-lite', 'gemini-2.5-flash'].filter(Boolean))
@@ -164,7 +178,7 @@ ${buildStudentContextSummary(studentContext)}`;
       ...fallback,
       mode: 'fallback',
       model: 'careeros-rule-engine',
-      fallbackReason: `Gemini API unavailable (${err.message}). Using contextual fallback.`,
+      fallbackReason: formatFallbackReason(err),
     };
   }
 }
@@ -223,7 +237,7 @@ ${buildStudentContextSummary(studentContext)}`;
       suggestions: generateIdentitySuggestionsFallback(studentContext),
       mode: 'fallback',
       model: 'careeros-rule-engine',
-      fallbackReason: `Gemini API unavailable (${err.message}). Using contextual fallback.`,
+      fallbackReason: formatFallbackReason(err),
     };
   }
 }
