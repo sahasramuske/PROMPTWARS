@@ -146,7 +146,7 @@ Copy `backend/.env.example` to `backend/.env`:
 PORT=5000
 FRONTEND_ORIGIN=http://localhost:5173
 GEMINI_API_KEY=your_google_gemini_api_key_here
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 > Without `GEMINI_API_KEY`, CareerOS automatically runs in **Rule-Based Contextual Fallback** mode with zero crashes.
 
@@ -184,7 +184,7 @@ gcloud run deploy careeros \
   --region asia-south1 \
   --allow-unauthenticated \
   --port 8080 \
-  --set-env-vars GEMINI_MODEL=gemini-2.5-flash,GEMINI_API_KEY=YOUR_GEMINI_API_KEY
+  --set-env-vars GEMINI_MODEL=gemini-3.5-flash-lite,GEMINI_API_KEY=YOUR_GEMINI_API_KEY
 ```
 
 ---

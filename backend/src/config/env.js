@@ -14,7 +14,7 @@ export const env = {
   port: Number(process.env.PORT) || 5000,
   frontendOrigin: process.env.FRONTEND_ORIGIN || 'http://localhost:5173',
   geminiApiKey: (process.env.GEMINI_API_KEY || '').trim(),
-  geminiModel: (process.env.GEMINI_MODEL || 'gemini-2.5-flash').trim(),
+  geminiModel: (process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite').trim(),
   rateLimitMax: Number(process.env.RATE_LIMIT_MAX) || 60,
   aiTimeoutMs: Number(process.env.AI_TIMEOUT_MS) || 15000,
 };

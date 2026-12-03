@@ -53,7 +53,7 @@ const AGENT_COMMANDS: PromptBarCommand[] = [
 ];
 
 const AGENT_MODELS: PromptBarModel[] = [
-  { key: 'gemini-2.5-flash', name: 'Gemini 2.5 Flash', tag: 'AI Agent' },
+  { key: 'gemini-auto', name: 'Gemini AI', tag: 'AI Agent' },
   { key: 'contextual-coach', name: 'Contextual Coach', tag: 'Instant' },
 ];
 
@@ -147,7 +147,7 @@ export const AgentPage: React.FC = () => {
         studentContext: {
           ...agentContext,
           responseDepth: options?.effort || 'Balanced',
-          requestedModel: options?.modelKey || 'gemini-2.5-flash',
+          requestedModel: options?.modelKey || 'gemini-auto',
         },
         signal: controller.signal,
       });
@@ -469,7 +469,7 @@ export const AgentPage: React.FC = () => {
             sources={AGENT_SOURCES}
             commands={AGENT_COMMANDS}
             models={AGENT_MODELS}
-            defaultModel="gemini-2.5-flash"
+            defaultModel="gemini-auto"
             efforts={['Concise', 'Balanced', 'Deep Dive']}
             defaultEffort="Balanced"
             busy={loading}

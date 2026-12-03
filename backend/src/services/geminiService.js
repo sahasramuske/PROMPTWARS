@@ -24,6 +24,38 @@ function withTimeout(promise, ms = env.aiTimeoutMs) {
   return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
 }
 
+function isModelNotFoundError(err) {
+  const msg = String(err?.message || err || '');
+  return (
+    err?.status === 404 ||
+    msg.includes('NOT_FOUND') ||
+    msg.includes('no longer available') ||
+    msg.includes('404')
+  );
+}
+
+async function generateWithModelFallback(client, requestOptions) {
+  const candidates = Array.from(
+    new Set([env.geminiModel, 'gemini-3.5-flash-lite', 'gemini-2.5-flash'].filter(Boolean))
+  );
+  let lastError;
+  for (const model of candidates) {
+    try {
+      const response = await withTimeout(
+        client.models.generateContent({
+          ...requestOptions,
+          model,
+        })
+      );
+      return { response, usedModel: model };
+    } catch (err) {
+      lastError = err;
+      if (!isModelNotFoundError(err)) throw err;
+    }
+  }
+  throw lastError;
+}
+
 function buildStudentContextSummary(ctx = {}) {
   return JSON.stringify(
     {
@@ -102,16 +134,13 @@ ${buildStudentContextSummary(studentContext)}`;
       ? `Recent conversation:\n${formattedHistory}\n\nStudent's new question: ${message}`
       : `Student's question: ${message}`;
 
-    const response = await withTimeout(
-      client.models.generateContent({
-        model: env.geminiModel,
-        contents: prompt,
-        config: {
-          systemInstruction,
-          temperature: 0.5,
-        },
-      })
-    );
+    const { response, usedModel } = await generateWithModelFallback(client, {
+      contents: prompt,
+      config: {
+        systemInstruction,
+        temperature: 0.5,
+      },
+    });
 
     const replyText = (response?.text || '').trim();
     if (!replyText) {
@@ -121,7 +150,7 @@ ${buildStudentContextSummary(studentContext)}`;
     return {
       reply: replyText,
       mode: 'gemini',
-      model: env.geminiModel,
+      model: usedModel,
       suggestedFollowUps: [
         'What should I focus on this week?',
         'Suggest a project based on my current knowledge',
@@ -170,16 +199,13 @@ Rules:
 STUDENT_CONTEXT:
 ${buildStudentContextSummary(studentContext)}`;
 
-    const response = await withTimeout(
-      client.models.generateContent({
-        model: env.geminiModel,
-        contents: prompt,
-        config: {
-          temperature: 0.4,
-          responseMimeType: 'application/json',
-        },
-      })
-    );
+    const { response, usedModel } = await generateWithModelFallback(client, {
+      contents: prompt,
+      config: {
+        temperature: 0.4,
+        responseMimeType: 'application/json',
+      },
+    });
 
     const parsed = JSON.parse(response.text || '{}');
     if (!parsed.professionalSummary || !Array.isArray(parsed.headlines)) {
@@ -189,7 +215,7 @@ ${buildStudentContextSummary(studentContext)}`;
     return {
       suggestions: parsed,
       mode: 'gemini',
-      model: env.geminiModel,
+      model: usedModel,
     };
   } catch (err) {
     console.warn('[CareerOS] Gemini identity generation failed, activating fallback:', err.message);
