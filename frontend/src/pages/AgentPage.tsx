@@ -6,17 +6,15 @@ import {
   Trash2,
   User,
 } from 'lucide-react';
-import { HugeiconsIcon } from '@hugeicons/react';
 import {
   File02Icon,
   Folder01Icon,
   MapPinIcon,
-  SparklesIcon,
   UserCircleIcon,
 } from '@hugeicons/core-free-icons';
-import AnimatedList, { AnimatedListItemObject } from '../components/reactbits/AnimatedList';
 import PromptBar, { PromptBarCommand, PromptBarModel, PromptBarSource } from '../components/reactbits/PromptBar';
 import ThoughtLine from '../components/reactbits/ThoughtLine';
+import { AgentContextSidebar } from '../components/agent/AgentContextSidebar';
 import { useStudent } from '../context/StudentContext';
 import {
   BackendHealth,
@@ -220,88 +218,18 @@ export const AgentPage: React.FC = () => {
 
   return (
     <div className="grid gap-6 lg:grid-cols-4">
-      {/* Left Context Panel */}
-      <div className="space-y-4 lg:col-span-1">
-        <Card>
-          <div className="flex items-center gap-2">
-            <Bot className="h-5 w-5 text-blue-400" />
-            <div>
-              <h2 className="text-sm font-bold text-white">Live Student Context</h2>
-              <p className="text-[11px] text-slate-400">Synced across all 8 modules</p>
-            </div>
-          </div>
-
-          <div className="mt-4 space-y-2.5 text-xs">
-            <div className="flex justify-between">
-              <span className="text-slate-400">Student</span>
-              <span className="font-medium text-white">{state.profile.name || 'Guest'}</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-slate-400">Target</span>
-              <span className="font-medium text-blue-300">
-                {state.profile.selectedCareerId ? selectedCareer.title : 'Unselected'}
-              </span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-slate-400">Readiness</span>
-              <span className="font-mono font-semibold text-emerald-400">
-                {readiness.overallScore}%
-              </span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-slate-400">Projects</span>
-              <span className="text-slate-200">{state.userProjects.length} in portfolio</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-slate-400">Completed Courses</span>
-              <span className="text-slate-200">{state.completedResourceIds.length}</span>
-            </div>
-          </div>
-
-          <div className="mt-4 border-t border-slate-800 pt-3">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-              AI Engine Status
-            </div>
-            <div className="mt-1.5">
-              {health ? (
-                <Badge variant={health.geminiConfigured ? 'emerald' : 'violet'}>
-                  {health.geminiConfigured
-                    ? `Gemini Active (${health.model})`
-                    : 'Rule-Based Fallback Ready'}
-                </Badge>
-              ) : (
-                <Badge variant="amber">Checking / Offline</Badge>
-              )}
-            </div>
-          </div>
-        </Card>
-
-        <Card>
-          <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
-            Suggested Prompts
-          </div>
-          <AnimatedList
-            items={SUGGESTED_PROMPTS.map(
-              (prompt): AnimatedListItemObject => ({
-                id: prompt,
-                icon: <HugeiconsIcon icon={SparklesIcon} size={15} strokeWidth={1.8} />,
-                title: prompt,
-              })
-            )}
-            width="100%"
-            maxHeight={330}
-            frame={false}
-            animation="slide"
-            accentColor="#3b82f6"
-            gap={6}
-            onItemSelect={(item) => {
-              if (loading) return;
-              const promptText = typeof item === 'string' ? item : item.title;
-              void sendMessage(promptText);
-            }}
-          />
-        </Card>
-      </div>
+      <AgentContextSidebar
+        studentName={state.profile.name}
+        selectedCareerTitle={selectedCareer.title}
+        hasSelectedCareer={Boolean(state.profile.selectedCareerId)}
+        readinessScore={readiness.overallScore}
+        projectCount={state.userProjects.length}
+        completedCoursesCount={state.completedResourceIds.length}
+        health={health}
+        suggestedPrompts={SUGGESTED_PROMPTS}
+        loading={loading}
+        onSelectPrompt={(prompt) => void sendMessage(prompt)}
+      />
 
       {/* Main Chat Panel */}
       <Card className="flex h-[72vh] min-h-[520px] flex-col justify-between p-0 overflow-hidden lg:col-span-3">

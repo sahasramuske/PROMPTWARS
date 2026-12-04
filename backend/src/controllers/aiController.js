@@ -3,31 +3,14 @@ import {
   chatWithCareerAgent,
   generateIdentitySuggestions,
 } from '../services/geminiService.js';
+import {
+  validateChatPayload,
+  validateIdentityPayload,
+} from '../validators/aiSchemas.js';
 
-const MAX_MESSAGE_LENGTH = 4000;
-const MAX_HISTORY_ITEMS = 12;
-
-function isPlainObject(value) {
-  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
-}
-
-function sanitizeHistory(history) {
-  if (!Array.isArray(history)) return [];
-  return history
-    .slice(-MAX_HISTORY_ITEMS)
-    .filter(
-      (item) =>
-        isPlainObject(item) &&
-        (item.role === 'user' || item.role === 'assistant') &&
-        typeof item.content === 'string' &&
-        item.content.trim().length > 0
-    )
-    .map((item) => ({
-      role: item.role,
-      content: item.content.trim().slice(0, MAX_MESSAGE_LENGTH),
-    }));
-}
-
+/**
+ * GET /api/health — reports API liveness and active AI engine status.
+ */
 export function getHealth(_req, res) {
   res.json({
     status: 'ok',
@@ -38,54 +21,40 @@ export function getHealth(_req, res) {
   });
 }
 
+/**
+ * POST /api/ai/chat — validates student context & streams/falls back cleanly.
+ */
 export async function postAiChat(req, res, next) {
   try {
-    const { message, history, studentContext } = req.body || {};
-    if (!message || typeof message !== 'string' || !message.trim()) {
+    const validation = validateChatPayload(req.body);
+    if (!validation.ok) {
       return res.status(400).json({
         error: 'ValidationError',
-        message: 'A non-empty "message" string is required.',
+        message: validation.error,
       });
     }
 
-    const trimmed = message.trim();
-    if (trimmed.length > MAX_MESSAGE_LENGTH) {
-      return res.status(400).json({
-        error: 'ValidationError',
-        message: `"message" must be ${MAX_MESSAGE_LENGTH} characters or fewer.`,
-      });
-    }
-
-    if (studentContext !== undefined && !isPlainObject(studentContext)) {
-      return res.status(400).json({
-        error: 'ValidationError',
-        message: '"studentContext" must be a plain object when provided.',
-      });
-    }
-
-    const result = await chatWithCareerAgent({
-      message: trimmed,
-      history: sanitizeHistory(history),
-      studentContext: studentContext || {},
-    });
-
+    const result = await chatWithCareerAgent(validation.data);
     return res.json(result);
   } catch (err) {
     return next(err);
   }
 }
 
+/**
+ * POST /api/ai/identity-suggestions — validates context and crafts grounded profile suggestions.
+ */
 export async function postIdentitySuggestions(req, res, next) {
   try {
-    const { studentContext } = req.body || {};
-    if (!isPlainObject(studentContext)) {
+    const validation = validateIdentityPayload(req.body);
+    if (!validation.ok) {
       return res.status(400).json({
         error: 'ValidationError',
-        message: '"studentContext" object is required.',
+        message: validation.error,
       });
     }
 
-    const result = await generateIdentitySuggestions({ studentContext });
+    const result = await generateIdentitySuggestions(validation.data);
     return res.json(result);
   } catch (err) {
     return next(err);

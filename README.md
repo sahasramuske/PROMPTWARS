@@ -9,7 +9,7 @@
 <br />
 
 [![Live App](https://img.shields.io/badge/Live%20Demo-careeros--375c.onrender.com-2563EB?style=for-the-badge&logo=render&logoColor=white)](https://careeros-375c.onrender.com/)
-[![Tests](https://img.shields.io/badge/Tests-24%20Passing-10B981?style=for-the-badge&logo=vitest&logoColor=white)](#engineering-excellence--verification)
+[![Tests](https://img.shields.io/badge/Tests-30%20Passing-10B981?style=for-the-badge&logo=vitest&logoColor=white)](#engineering-excellence--verification)
 [![ESLint](https://img.shields.io/badge/ESLint-0%20Errors-4B32C3?style=for-the-badge&logo=eslint&logoColor=white)](#engineering-excellence--verification)
 [![React 19](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -92,7 +92,7 @@ Every animation in CareerOS supports user comprehension and obeys `prefers-reduc
 | **Code Quality** | Modular architecture (`app.js`, `controllers/`, `middleware/`, `services/`, decomposed UI modules in `components/identity/`, `components/discover/`, `components/projects/`), strict TypeScript, `<ErrorBoundary>` fault isolation, Prettier config, and `eslint src --max-warnings=0` (`0` errors). | [`backend/src/app.js`](backend/src/app.js), [`frontend/src/components/ui/ErrorBoundary.tsx`](frontend/src/components/ui/ErrorBoundary.tsx) |
 | **Security** | `x-powered-by` disabled, `trust proxy`, CSP / `X-Frame-Options: DENY` / `nosniff` / `Referrer-Policy` / `Permissions-Policy`, per-IP rate limiting (`429` + `Retry-After`), `256 KB` payload cap, strict payload & history sanitization, prompt-injection grounding, non-root Docker user. | [`backend/src/middleware/security.js`](backend/src/middleware/security.js), [`backend/src/controllers/aiController.js`](backend/src/controllers/aiController.js) |
 | **Efficiency** | All 10 routes lazy-loaded via `React.lazy` + `<Suspense>`, Vite `manualChunks` (`react-vendor`, `charts-vendor`, `motion-vendor`, `icons-vendor`), immutable `1y` static asset caching, `30s` AI timeout + instant fallback, graceful `SIGTERM` shutdown. | [`frontend/src/App.tsx`](frontend/src/App.tsx), [`frontend/vite.config.ts`](frontend/vite.config.ts) |
-| **Testing** | **24 automated tests passing:** `9` backend HTTP integration, CORS, security header, validation & rate-limit tests (`node --test`) + `15` frontend unit, persistence, error-boundary & React Testing Library accessibility tests (`vitest`). | [`backend/tests/`](backend/tests/), [`frontend/src/components/ui/CoreUi.test.tsx`](frontend/src/components/ui/CoreUi.test.tsx) |
+| **Testing** | **30 automated tests passing:** `13` backend HTTP integration, CORS, security header, validation & rate-limit tests (`node --test`) + `17` frontend unit, persistence, error-boundary & React Testing Library flow tests (`vitest`). | [`backend/tests/`](backend/tests/), [`frontend/src/pages/careerFlows.test.tsx`](frontend/src/pages/careerFlows.test.tsx) |
 | **Accessibility** | Semantic landmarks (`<aside>`, `<header>`, `<main id="main-content">`), skip-to-content link, `aria-live="polite"` notifications, explicit `<label htmlFor>` associations, `role="progressbar"` / `role="dialog"` / `role="tablist"` semantics, `:focus-visible` keyboard outlines, and `prefers-reduced-motion` compliance. | [`frontend/src/layouts/AppLayout.tsx`](frontend/src/layouts/AppLayout.tsx), [`frontend/src/index.css`](frontend/src/index.css) |
 | **Problem Alignment** | End-to-end connected student operating system with explainable scoring, no fabricated student achievements, and resilient AI + offline fallback. | [`frontend/src/services/intelligenceEngine.ts`](frontend/src/services/intelligenceEngine.ts) |
 
@@ -129,7 +129,7 @@ npm run dev
 
 ### Verification Commands
 ```bash
-# Run ESLint (0 warnings allowed) + all 24 backend & frontend tests
+# Run ESLint (0 warnings allowed) + all 30 backend & frontend tests
 npm run lint
 npm test
 
